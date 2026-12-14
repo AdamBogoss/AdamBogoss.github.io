@@ -728,7 +728,7 @@ dialog::backdrop{background:var(--backdrop)}
               <li><button type="button" class="tag" data-tech="PHP">PHP</button></li>
               <li><button type="button" class="tag" data-tech="JavaScript">JavaScript</button></li>
               <li><button type="button" class="tag" data-tech="HTML">HTML</button></li>
-              <li><button type="button" class="tag" data-tech="CSS">CSS</button></li>
+              <li><span class="tag">CSS</span></li>
               <li><button type="button" class="tag" data-tech="SQL">SQL</button></li>
               <li><button type="button" class="tag" data-tech="Luau">Luau</button></li>
             </ul></dd>
@@ -892,6 +892,7 @@ dialog::backdrop{background:var(--backdrop)}
    - chiffres : stats mises en avant sur la carte, ex. [{ valeur: '2,4 M', label: 'visites' }].
      images : captures d'écran, la première sert de couverture sur la carte.
        ex. images: [{ src: 'img/motus.webp', legende: 'Partie en cours' }]
+       Ajoute illustration: true pour une image qui n'est pas une vraie capture (légende « Illustration : … »).
    ===================================================================== */
 const PROJETS = [
   {
@@ -956,11 +957,6 @@ const PROJETS = [
     images: [],         // ex. [{ src: 'img/projet.webp', legende: 'Écran principal' }]
   },
   {
-    titre: '', semestre: 'S3', annee: '2026', cadre: '', resume: '',
-    description: '', role: '', appris: '', equipe: '', duree: '',
-    stack: [], competences: [], code: '', demo: '', images: [],
-  },
-  {
     titre: 'Latice',
     semestre: 'S2',
     annee: '2026',
@@ -981,11 +977,6 @@ const PROJETS = [
     ],
   },
   {
-    titre: '', semestre: 'S2', annee: '2026', cadre: '', resume: '',
-    description: '', role: '', appris: '', equipe: '', duree: '',
-    stack: [], competences: [], code: '', demo: '', images: [],
-  },
-  {
     titre: 'Motus',
     semestre: 'S1',
     annee: '2025',
@@ -1000,7 +991,9 @@ const PROJETS = [
     competences: ['realiser', 'collaborer'],
     code: '',
     demo: '',
-    images: [],
+    images: [
+      { src: 'img/motus-illustration.webp', legende: 'le principe du jeu', illustration: true },
+    ],
   },
   {
     titre: 'Système de base de données',
@@ -1017,41 +1010,9 @@ const PROJETS = [
     competences: ['gerer'],
     code: '',
     demo: '',
-    images: [],
-  },
-  {
-    titre: 'Calculatrice',
-    semestre: 'perso',
-    annee: '2024',
-    cadre: '',
-    resume: 'Une calculatrice en ligne de commande, en Python.',
-    description: "Calculatrice qui gère les opérations arithmétiques de base à partir de ce que tape l'utilisateur.",
-    role: 'Seul, de A à Z.',
-    appris: "Les bases : fonctions, conditions, boucles et vérification des entrées de l'utilisateur.",
-    equipe: 'Seul',
-    duree: '',
-    stack: ['Python'],
-    competences: ['realiser'],
-    code: '',
-    demo: '',
-    images: [],
-  },
-  {
-    titre: 'Petits jeux et scripts',
-    semestre: 'perso',
-    annee: '2024',
-    cadre: '',
-    resume: "Mini-jeux, scripts utilitaires et exercices d'algorithmique.",
-    description: "Une série de petits projets pour essayer des choses : mini-jeux en Python, scripts pour automatiser des tâches, exercices d'algorithmique, quelques pages HTML/CSS.",
-    role: 'Seul.',
-    appris: '',
-    equipe: 'Seul',
-    duree: '',
-    stack: ['Python', 'HTML', 'CSS'],
-    competences: ['realiser'],
-    code: '',
-    demo: '',
-    images: [],
+    images: [
+      { src: 'img/bdd-illustration.webp', legende: 'un schéma de base de données', illustration: true },
+    ],
   },
 ];
 
@@ -1096,6 +1057,9 @@ function blocChiffres(p) {
 const imagesDe = p => (rempli(p.images) ? p.images : (rempli(p.image) ? [p.image] : []))
   .map(x => typeof x === 'string' ? { src: x, legende: '' } : x)
   .filter(x => x && rempli(x.src));
+// Une image avec illustration: true n'est pas une vraie capture d'écran : la légende le dit.
+const legendeImage = im => im.illustration ? `Illustration${im.legende ? ' : ' + im.legende : ''}` : (im.legende || '');
+const altImage = (p, im) => `${im.illustration ? 'Illustration pour' : "Capture d'écran de"} ${p.titre || 'ce projet'}${im.legende ? ' : ' + im.legende : ''}`;
 const ICONE_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const ICONE_FLECHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const ICONE_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1315,15 +1279,14 @@ function contenuProjet(p) {
 function galerie(p) {
   const imgs = imagesDe(p);
   if (!imgs.length) return '';
-  const alt = im => `Capture d'écran de ${p.titre || 'ce projet'}${im.legende ? ' : ' + im.legende : ''}`;
   return `
     <figure class="galerie">
-      <div class="galerie-principale"><img id="galerie-img" src="${esc(imgs[0].src)}" alt="${esc(alt(imgs[0]))}"></div>
-      ${imgs.length > 1 || imgs[0].legende ? `
+      <div class="galerie-principale"><img id="galerie-img" src="${esc(imgs[0].src)}" alt="${esc(altImage(p, imgs[0]))}"></div>
+      ${imgs.length > 1 || legendeImage(imgs[0]) ? `
       <div class="galerie-bas">
-        <figcaption id="galerie-legende">${esc(imgs[0].legende || '')}</figcaption>
-        ${imgs.length > 1 ? `<div class="vignettes" role="group" aria-label="Captures d'écran">
-          ${imgs.map((im, k) => `<button type="button" class="vignette" data-vignette="${k}" aria-pressed="${k === 0}" aria-label="${esc(im.legende || 'Capture ' + (k + 1))}"><img src="${esc(im.src)}" alt=""></button>`).join('')}
+        <figcaption id="galerie-legende">${esc(legendeImage(imgs[0]))}</figcaption>
+        ${imgs.length > 1 ? `<div class="vignettes" role="group" aria-label="Images du projet">
+          ${imgs.map((im, k) => `<button type="button" class="vignette" data-vignette="${k}" aria-pressed="${k === 0}" aria-label="${esc(legendeImage(im) || 'Image ' + (k + 1))}"><img src="${esc(im.src)}" alt=""></button>`).join('')}
         </div>` : ''}
       </div>` : ''}
     </figure>`;
@@ -1336,12 +1299,12 @@ function changerImage(k) {
   if (!im) return;
   const principale = $('galerie-img');
   principale.src = im.src;
-  principale.alt = `Capture d'écran de ${p.titre || 'ce projet'}${im.legende ? ' : ' + im.legende : ''}`;
+  principale.alt = altImage(p, im);
   principale.classList.remove('change');
   void principale.offsetWidth;
   principale.classList.add('change');
   const legende = $('galerie-legende');
-  if (legende) legende.textContent = im.legende || '';
+  if (legende) legende.textContent = legendeImage(im);
   document.querySelectorAll('.vignette').forEach(v => v.setAttribute('aria-pressed', String(Number(v.dataset.vignette) === k)));
 }
 
