@@ -892,7 +892,8 @@ dialog::backdrop{background:var(--backdrop)}
    - chiffres : stats mises en avant sur la carte, ex. [{ valeur: '2,4 M', label: 'visites' }].
      images : captures d'écran, la première sert de couverture sur la carte.
        ex. images: [{ src: 'img/motus.webp', legende: 'Partie en cours' }]
-       Ajoute illustration: true pour une image qui n'est pas une vraie capture (légende « Illustration : … »).
+       Ajoute illustration: true (image faite pour le site) ou maquette: true (maquette du projet) pour une image
+       qui n'est pas une vraie capture : la légende commence alors par « Illustration : » ou « Maquette : ».
    ===================================================================== */
 const PROJETS = [
   {
@@ -940,10 +941,10 @@ const PROJETS = [
     images: [],
   },
   {
-    titre: 'Gestion des offres de stage',
+    titre: 'MOSIFRA',
     semestre: 'S3',
     annee: '2026',
-    cadre: 'SAÉ, en cours',   // ex. 'SAÉ 3.01', 'TP R3.09' (laisse vide pour un projet perso)
+    cadre: 'SAÉ 3.01, en cours',   // ex. 'SAÉ 3.01', 'TP R3.09' (laisse vide pour un projet perso)
     resume: "Un site web pour gérer des offres de stage à l'international et les candidatures.",
     description: "Site web qui permet de publier et de gérer des offres de stage à l'international, et de suivre les candidatures. Projet en cours depuis octobre 2026.",
     role: "Dans une équipe de 4, je m'occupe de la plus grande partie du back-end en PHP, dont la sécurité du site.",
@@ -954,7 +955,9 @@ const PROJETS = [
     competences: ['realiser', 'collaborer'],
     code: '',           // lien GitHub
     demo: '',
-    images: [],         // ex. [{ src: 'img/projet.webp', legende: 'Écran principal' }]
+    images: [
+      { src: 'img/mosifra-maquette.webp', legende: 'la page où une entreprise publie une offre', maquette: true },
+    ],
   },
   {
     titre: 'Latice',
@@ -1057,9 +1060,12 @@ function blocChiffres(p) {
 const imagesDe = p => (rempli(p.images) ? p.images : (rempli(p.image) ? [p.image] : []))
   .map(x => typeof x === 'string' ? { src: x, legende: '' } : x)
   .filter(x => x && rempli(x.src));
-// Une image avec illustration: true n'est pas une vraie capture d'écran : la légende le dit.
-const legendeImage = im => im.illustration ? `Illustration${im.legende ? ' : ' + im.legende : ''}` : (im.legende || '');
-const altImage = (p, im) => `${im.illustration ? 'Illustration pour' : "Capture d'écran de"} ${p.titre || 'ce projet'}${im.legende ? ' : ' + im.legende : ''}`;
+// Une image qui n'est pas une vraie capture d'écran le dit, dans sa légende et son texte alternatif :
+// illustration: true pour une image faite pour le site, maquette: true pour une maquette du projet.
+const natureImage = im => im.illustration ? ['Illustration', 'Illustration pour']
+  : im.maquette ? ['Maquette', 'Maquette de'] : ['', "Capture d'écran de"];
+const legendeImage = im => { const [nature] = natureImage(im); return nature ? nature + (im.legende ? ' : ' + im.legende : '') : (im.legende || ''); };
+const altImage = (p, im) => `${natureImage(im)[1]} ${p.titre || 'ce projet'}${im.legende ? ' : ' + im.legende : ''}`;
 const ICONE_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const ICONE_FLECHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const ICONE_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
