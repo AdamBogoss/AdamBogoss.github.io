@@ -252,12 +252,15 @@ kbd{
 .point{position:relative;width:.5rem;height:.5rem;border-radius:50%;background:var(--ok)}
 .point::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);opacity:.5}
 .nom{
-  --t:clamp(2.75rem,calc((100vw - 3rem) / 6.9),4.6rem);
-  margin:1.9rem 0 1.75rem;
-  font-size:inherit;
-  line-height:1;
+  margin:1.75rem 0 1.5rem;
+  font-size:clamp(3.6rem,17vw,6.6rem);
+  font-weight:600;
+  letter-spacing:-.045em;
+  line-height:.95;
 }
-.nom .tuile{cursor:default}
+/* Chaque ligne cache ses lettres tant qu'elles montent (la marge négative garde la même hauteur) */
+.nom-ligne{display:block;overflow:hidden;padding:.06em 0;margin:-.06em 0}
+.nom-ligne span{display:inline-block}
 .role{font-size:clamp(1.15rem,2.2vw,1.35rem);font-weight:500;letter-spacing:-.01em;margin:0 0 .9rem}
 .desc{color:var(--doux);font-size:1.075rem;max-width:56ch;margin:0 0 2.1rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
@@ -756,12 +759,8 @@ button.tag[aria-pressed="true"]{background:var(--accent-doux);border-color:var(-
   .menu-ouvert .menu{animation:deroule .25s var(--ease-out)}
   #galerie-img.change{animation:fondu .35s ease-out}
   .frise::after{transition:height .2s linear}
-  /* Le nom se dévoile comme une grille de Motus : la première lettre est donnée, les autres se retournent */
-  .js .nom .tuile{
-    animation:devoile .5s both,trouve .5s var(--ease);
-    animation-delay:calc(.2s + var(--i,0) * 85ms),calc(1.35s + var(--j,0) * 45ms);
-  }
-  .js .nom .tuile.donnee{animation:trouve .5s var(--ease) calc(1.35s + var(--j,0) * 45ms)}
+  /* Le nom : ses lettres montent une à une */
+  .js .nom-ligne span{animation:lettre .9s var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 32ms + 120ms)}
 }
 @keyframes apparait{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes entre{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
@@ -769,26 +768,7 @@ button.tag[aria-pressed="true"]{background:var(--accent-doux);border-color:var(-
 @keyframes icone{from{transform:rotate(-90deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes fondu{from{opacity:0}to{opacity:1}}
 @keyframes deroule{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@keyframes devoile{
-  0%{
-    transform:perspective(30em) rotateX(0deg);
-    background-color:transparent;color:transparent;box-shadow:inset 0 0 0 2px var(--case);
-    animation-timing-function:cubic-bezier(.5,0,.75,0);
-  }
-  50%{transform:perspective(30em) rotateX(-90deg);background-color:transparent;color:transparent;box-shadow:inset 0 0 0 2px var(--case)}
-  50.01%{
-    transform:perspective(30em) rotateX(-90deg);
-    background-color:var(--tuile);color:#fff;
-    box-shadow:inset 0 calc(var(--t) * -.075) 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2);
-    animation-timing-function:cubic-bezier(.25,1,.5,1);
-  }
-  100%{
-    transform:perspective(30em) rotateX(0deg);
-    background-color:var(--tuile);color:#fff;
-    box-shadow:inset 0 calc(var(--t) * -.075) 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2);
-  }
-}
-@keyframes trouve{0%,100%{transform:translateY(0)}35%{transform:translateY(-16%)}}
+@keyframes lettre{from{transform:translateY(110%);opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .carte:hover,.carte:hover .carte-visuel img,.voisin:hover,.btn:active{transform:none}
   .retour:hover svg,.btn svg,.lien-action svg{transition:none}

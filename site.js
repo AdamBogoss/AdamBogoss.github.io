@@ -488,20 +488,6 @@ function construireBut() {
   }).join('');
 }
 
-// Les tuiles du nom se retournent quand on les survole
-function activerTuiles() {
-  if (reduit) return;
-  document.querySelectorAll('.nom .tuile').forEach(t => {
-    t.addEventListener('pointerenter', () => {
-      if (t.getAnimations().some(a => a.playState === 'running')) return;
-      t.animate(
-        [{ transform: 'perspective(30em) rotateX(0deg)' }, { transform: 'perspective(30em) rotateX(360deg)' }],
-        { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' }
-      );
-    });
-  });
-}
-
 function initAccueil() {
   construireFiltres();
   lireParametres();
@@ -509,7 +495,6 @@ function initAccueil() {
   construireBut();
   appliquerFiltre(false);
   majCurseur(false);
-  activerTuiles();
   addEventListener('resize', () => majCurseur(false));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => majCurseur(false));
 
