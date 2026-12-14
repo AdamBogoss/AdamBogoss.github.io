@@ -507,7 +507,7 @@ dialog::backdrop{background:var(--backdrop)}
 .contact .lbl{color:var(--muted);font-size:.88rem}
 .contact a,.contact .val{font-weight:500;text-decoration:none;overflow-wrap:anywhere;transition:color .15s}
 .contact a:hover{color:var(--accent)}
-.ligne-mail{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.ligne-mail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem}
 .copier{
   flex:none;
   display:inline-flex;align-items:center;gap:.3rem;
@@ -825,7 +825,7 @@ dialog::backdrop{background:var(--backdrop)}
       <div class="contact reveal">
         <span class="lbl">Email</span>
         <div class="ligne-mail">
-          <a href="mailto:adanadnane@gmail.com" id="mail">adanadnane@gmail.com</a>
+          <a href="mailto:adam.adnane@etu.unilim.fr" id="mail">adam.adnane@etu.unilim.fr</a>
           <button class="copier" id="copier" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
             Copier
@@ -901,7 +901,7 @@ const PROJETS = [
     cadre: 'Groupe Roblox 8dxtcp',
     resume: "Un jeu Roblox d'enchères en 1 contre 1 pour former l'équipe d'anime la plus forte.",
     description: "Deux joueurs s'assoient face à face et enchérissent sur des combattants d'anime légendaires pour former la meilleure équipe de 5, puis la regardent combattre. Le jeu compte plus de 15 univers d'anime et un mode multivers, 150 familiers à collectionner dans des lucky blocks (dont des versions shiny), des traits, des titres, des rebirths, une roue, des classements et des codes. Jouable sur PC, mobile et console, sorti en septembre 2026 et toujours mis à jour.",
-    role: '',
+    role: "Je me suis surtout occupé d'importer dans le jeu les modèles 3D et les images des personnages d'anime.",
     appris: '',
     equipe: '2 personnes (avec un ami)',
     duree: 'Depuis septembre 2026',
@@ -923,7 +923,7 @@ const PROJETS = [
     cadre: 'Groupe Roblox 8dxtcp',
     resume: 'Un quiz de personnalité sur Roblox qui associe le joueur à un personnage et à un clan de Jujutsu Kaisen.',
     description: "Quiz de personnalité sur Roblox : le joueur répond à une série de questions et découvre à quel personnage de Jujutsu Kaisen et à quel clan il correspond.",
-    role: '',
+    role: "Je me suis occupé de la logique des réponses, question par question, et j'ai ajouté des publicités pour monétiser le jeu. Mon ami a récupéré les images et intégré les personnages dans le jeu.",
     appris: '',
     equipe: '2 personnes (avec un ami)',
     duree: "D'avril à août 2026",
@@ -943,9 +943,9 @@ const PROJETS = [
     semestre: 'S3',
     annee: '2026',
     cadre: 'SAÉ, en cours',   // ex. 'SAÉ 3.01', 'TP R3.09' (laisse vide pour un projet perso)
-    resume: 'Un site web pour gérer des offres de stage et les candidatures.',
-    description: "Site web qui permet de publier et de gérer des offres de stage, et de suivre les candidatures. Projet en cours depuis octobre 2026.",
-    role: "Dans une équipe de 4, je m'occupe de la sécurité du site.",
+    resume: "Un site web pour gérer des offres de stage à l'international et les candidatures.",
+    description: "Site web qui permet de publier et de gérer des offres de stage à l'international, et de suivre les candidatures. Projet en cours depuis octobre 2026.",
+    role: "Dans une équipe de 4, je m'occupe de la plus grande partie du back-end en PHP, dont la sécurité du site.",
     appris: '',
     equipe: '4 personnes',     // ex. 'Seul', '4 personnes'
     duree: 'Depuis octobre 2026',
@@ -964,12 +964,12 @@ const PROJETS = [
     titre: 'Latice',
     semestre: 'S2',
     annee: '2026',
-    cadre: '',
+    cadre: 'SAÉ S2.01',
     resume: 'Le jeu de plateau Latice en Java avec JavaFX, pour deux joueurs sur le même écran.',
     description: "Adaptation en application du jeu de société Latice. Deux joueurs posent à tour de rôle les tuiles de leur rack sur un plateau de 9 × 9 cases : chaque tuile doit s'accorder en couleur ou en motif avec ses voisines, et les cases soleil rapportent des points. L'application gère l'écran d'accueil avec le nom des joueurs, la pioche, les scores, les cycles de jeu et les actions spéciales (action supplémentaire, échange du rack, passer son tour). Le code est organisé en modèle, vue et contrôleur, avec une version console en plus de l'interface graphique.",
-    role: '',
-    appris: '',
-    equipe: '',
+    role: "Je me suis occupé de la partie JavaFX, c'est-à-dire l'interface graphique du jeu.",
+    appris: "Construire une interface graphique avec JavaFX et la relier à la logique du jeu sans mélanger les deux, grâce à l'architecture MVC. Travailler à deux sur le même code avec Git.",
+    equipe: '2 personnes (avec Robin Carbonnet)',
     duree: '',
     stack: ['Java', 'JavaFX', 'Maven', 'Git'],
     competences: ['realiser'],
