@@ -317,6 +317,10 @@ svg{flex:none}
 .carte h3{font-size:1.2rem;line-height:1.35;letter-spacing:-.01em;transition:color .2s}
 .carte:hover h3{color:var(--accent)}
 .carte p{margin:0;color:var(--muted)}
+.chiffres{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;margin:.15rem 0 .1rem}
+.chiffres div{display:flex;flex-direction:column-reverse}
+.chiffres dt{font-size:.82rem;color:var(--muted)}
+.chiffres dd{margin:0;font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
 .tag{
   font:inherit;font-size:.8rem;line-height:1.5;
@@ -648,7 +652,7 @@ dialog::backdrop{background:var(--backdrop)}
       <p class="dispo monte" style="--d:0"><span class="point" aria-hidden="true"></span>Je recherche un stage d'avril à juin 2027</p>
       <h1 id="nom" class="monte" style="--d:1">Adam Adnane</h1>
       <p class="role monte" style="--d:2">Étudiant en BUT Informatique, 2e année</p>
-      <p class="desc monte" style="--d:3">J'aime comprendre pourquoi quelque chose ne marche pas et chercher jusqu'à trouver la solution. À l'IUT du Limousin, j'apprends en construisant des projets concrets : applications, bases de données, sites web.</p>
+      <p class="desc monte" style="--d:3">J'aime comprendre pourquoi quelque chose ne marche pas et chercher jusqu'à trouver la solution. À l'IUT du Limousin, j'apprends en construisant des projets concrets : applications, bases de données, sites web. Sur mon temps libre, je crée aussi des jeux Roblox avec un ami : ils cumulent plus de 2 millions de visites.</p>
       <div class="actions monte" style="--d:4">
         <a class="btn btn-plein" href="#projets">Voir mes projets</a>
         <a class="btn btn-contour" href="cv.pdf" download>
@@ -726,6 +730,7 @@ dialog::backdrop{background:var(--backdrop)}
               <li><button type="button" class="tag" data-tech="HTML">HTML</button></li>
               <li><button type="button" class="tag" data-tech="CSS">CSS</button></li>
               <li><button type="button" class="tag" data-tech="SQL">SQL</button></li>
+              <li><button type="button" class="tag" data-tech="Luau">Luau</button></li>
             </ul></dd>
           </div>
           <div>
@@ -747,6 +752,7 @@ dialog::backdrop{background:var(--backdrop)}
               <li><span class="tag">VS Code</span></li>
               <li><span class="tag">Eclipse</span></li>
               <li><span class="tag">WAMP</span></li>
+              <li><button type="button" class="tag" data-tech="Roblox Studio">Roblox Studio</button></li>
             </ul></dd>
           </div>
         </dl>
@@ -881,10 +887,57 @@ dialog::backdrop{background:var(--backdrop)}
    - competences : une ou plusieurs parmi
        'realiser', 'optimiser', 'administrer', 'gerer', 'conduire', 'collaborer'
    - demo et images sont facultatifs : vides, ils ne s'affichent pas.
+     demoLabel : texte du lien de démo (par défaut « Démo »), ex. 'Jouer sur Roblox'.
+   - code: false = pas de code à montrer (le champ n'est plus demandé).
+   - chiffres : stats mises en avant sur la carte, ex. [{ valeur: '2,4 M', label: 'visites' }].
      images : captures d'écran, la première sert de couverture sur la carte.
        ex. images: [{ src: 'img/motus.webp', legende: 'Partie en cours' }]
    ===================================================================== */
 const PROJETS = [
+  {
+    titre: 'Make the Strongest Anime Team',
+    semestre: 'perso',
+    annee: '2026',
+    cadre: 'Groupe Roblox 8dxtcp',
+    resume: "Un jeu Roblox d'enchères en 1 contre 1 pour former l'équipe d'anime la plus forte.",
+    description: "Deux joueurs s'assoient face à face et enchérissent sur des combattants d'anime légendaires pour former la meilleure équipe de 5, puis la regardent combattre. Le jeu compte plus de 15 univers d'anime et un mode multivers, 150 familiers à collectionner dans des lucky blocks (dont des versions shiny), des traits, des titres, des rebirths, une roue, des classements et des codes. Jouable sur PC, mobile et console, sorti en septembre 2026 et toujours mis à jour.",
+    role: '',
+    appris: '',
+    equipe: '2 personnes (avec un ami)',
+    duree: 'Depuis septembre 2026',
+    stack: ['Luau', 'Roblox Studio'],
+    competences: ['realiser', 'collaborer'],
+    code: false,
+    demo: 'https://www.roblox.com/games/106567676504484/Make-the-Strongest-Anime-Team',
+    demoLabel: 'Jouer sur Roblox',
+    chiffres: [                      // relevés le 14 décembre 2026
+      { valeur: '1,2 M', label: 'visites' },
+      { valeur: '4 492', label: 'favoris' },
+    ],
+    images: [],
+  },
+  {
+    titre: 'Jujutsu Kaisen Test',
+    semestre: 'perso',
+    annee: '2026',
+    cadre: 'Groupe Roblox 8dxtcp',
+    resume: 'Un quiz de personnalité sur Roblox qui associe le joueur à un personnage et à un clan de Jujutsu Kaisen.',
+    description: "Quiz de personnalité sur Roblox : le joueur répond à une série de questions et découvre à quel personnage de Jujutsu Kaisen et à quel clan il correspond.",
+    role: '',
+    appris: '',
+    equipe: '2 personnes (avec un ami)',
+    duree: "D'avril à août 2026",
+    stack: ['Luau', 'Roblox Studio'],
+    competences: ['realiser', 'collaborer'],
+    code: false,
+    demo: 'https://www.roblox.com/games/108418640500711/Jujutsu-Kaisen-Test',
+    demoLabel: 'Jouer sur Roblox',
+    chiffres: [                      // relevés le 14 décembre 2026
+      { valeur: '1 M', label: 'visites' },
+      { valeur: '6 759', label: 'favoris' },
+    ],
+    images: [],
+  },
   {
     titre: 'Gestion des offres de stage',
     semestre: 'S3',
@@ -1030,7 +1083,15 @@ const nomComp = id => (COMPETENCES.find(c => c.id === id) || {}).nom || id;
 const estPerso = p => p.semestre === 'perso';
 const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DETAILS = ['description', 'role', 'appris', 'equipe', 'duree', 'code', 'competences'];
-const detailsManquants = p => DETAILS.some(k => !rempli(p[k]));
+const detailsManquants = p => DETAILS.some(k => !(k === 'code' && p.code === false) && !rempli(p[k]));
+const chiffresDe = p => Array.isArray(p.chiffres) ? p.chiffres.filter(c => c && rempli(c.label)) : [];
+const libelleDemo = p => rempli(p.demoLabel) ? p.demoLabel : 'Démo';
+const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1);
+function blocChiffres(p) {
+  const liste = chiffresDe(p);
+  if (!liste.length) return '';
+  return `<dl class="chiffres">${liste.map(c => `<div><dt>${esc(c.label)}</dt><dd>${rempli(c.valeur) ? esc(c.valeur) : todo('nombre')}</dd></div>`).join('')}</dl>`;
+}
 // Accepte images: ['a.png'] ou images: [{ src, legende }] (et l'ancien champ image: 'a.png')
 const imagesDe = p => (rempli(p.images) ? p.images : (rempli(p.image) ? [p.image] : []))
   .map(x => typeof x === 'string' ? { src: x, legende: '' } : x)
@@ -1132,11 +1193,12 @@ function construireCartes() {
         </div>
         <h3>${champ(p.titre, 'Nom du projet')}</h3>
         <p>${champ(p.resume, 'Résumé en une phrase')}</p>
+        ${blocChiffres(p)}
         ${tagsTech(p.stack, 'Technos')}
         <div class="carte-pied">
           <button type="button" class="lien-action" data-ouvrir="${i}">Voir le détail${ICONE_FLECHE}<span class="cache"> de ${esc(p.titre || 'ce projet')}</span></button>
           ${rempli(p.code) ? `<a class="lien-action" href="${esc(p.code)}" target="_blank" rel="noopener">Code source</a>` : ''}
-          ${rempli(p.demo) ? `<a class="lien-action" href="${esc(p.demo)}" target="_blank" rel="noopener">Démo</a>` : ''}
+          ${rempli(p.demo) ? `<a class="lien-action" href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(libelleDemo(p))}</a>` : ''}
           ${detailsManquants(p) ? todo('détails à compléter') : ''}
         </div>
       </div>
@@ -1243,8 +1305,9 @@ function contenuProjet(p) {
         <dt>Durée</dt><dd>${champ(p.duree, 'Durée')}</dd>
         <dt>Technos</dt><dd>${rempli(p.stack) ? esc(p.stack.join(', ')) : todo('Technos')}</dd>
         <dt>Compétences</dt><dd>${comps ? esc(comps) : todo('Compétences BUT')}</dd>
-        <dt>Code</dt><dd>${rempli(p.code) ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Voir sur GitHub</a>` : todo('Lien GitHub')}</dd>
-        ${rempli(p.demo) ? `<dt>Démo</dt><dd><a href="${esc(p.demo)}" target="_blank" rel="noopener">Ouvrir la démo</a></dd>` : ''}
+        ${chiffresDe(p).map(c => `<dt>${esc(majuscule(c.label))}</dt><dd>${rempli(c.valeur) ? esc(c.valeur) : todo('nombre')}</dd>`).join('')}
+        ${p.code === false ? '' : `<dt>Code</dt><dd>${rempli(p.code) ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Voir sur GitHub</a>` : todo('Lien GitHub')}</dd>`}
+        ${rempli(p.demo) ? `<dt>${rempli(p.demoLabel) ? 'Jeu' : 'Démo'}</dt><dd><a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(rempli(p.demoLabel) ? p.demoLabel : 'Ouvrir la démo')}</a></dd>` : ''}
       </dl>
     </div>`;
 }
