@@ -90,43 +90,10 @@ function vueTransition(type, maj) {
   return t;
 }
 
-/* ---------- Couverture d'un projet sans capture : ses chiffres sur un plateau de tuiles ---------- */
-function graine(texte) {
-  let h = 2166136261;
-  for (const c of String(texte)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-function hasard(g) {
-  return () => {
-    g = (g + 0x6D2B79F5) | 0;
-    let t = Math.imul(g ^ (g >>> 15), 1 | g);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+/* ---------- Couverture d'un projet sans capture : son nom sur un aplat de couleur ---------- */
 function couverture(p) {
-  // Toujours les mêmes cases allumées pour un projet donné, en laissant la place au texte en bas
-  const alea = hasard(graine(p.slug || p.titre || ''));
-  const prises = new Set();
-  const cases = [];
-  for (let essai = 0; cases.length < 11 && essai < 400; essai++) {
-    const c = Math.floor(alea() * 12);
-    const l = Math.floor(alea() * 8);
-    const o = (0.07 + alea() * 0.17).toFixed(2);
-    if (l >= 6 || (l >= 4 && c <= 7) || prises.has(c + ',' + l)) continue;
-    prises.add(c + ',' + l);
-    cases.push(`<span style="--c:${c};--l:${l};--o:${o}"></span>`);
-  }
-  const liste = chiffresDe(p);
-  const valeur = c => rempli(c.valeur) ? esc(c.valeur) : '?';
-  const texte = liste.length
-    ? `<dl class="couv-texte">
-        <div class="grand"><dt>${esc(liste[0].label)}</dt><dd>${valeur(liste[0])}</dd></div>
-        ${liste[1] ? `<div class="petit"><dt>${esc(liste[1].label)}</dt><dd>${valeur(liste[1])}</dd></div>` : ''}
-      </dl>`
-    : `<p class="couv-titre">${esc(p.titre || '')}</p>`;
   const teinte = PROJETS.indexOf(p) % 2 ? 'teinte-b' : 'teinte-a';
-  return `<div class="couverture ${teinte}"><div class="couv-cases" aria-hidden="true">${cases.join('')}</div>${texte}</div>`;
+  return `<div class="couverture ${teinte}"><span class="couv-titre">${esc(p.titre || '')}</span></div>`;
 }
 
 /* ---------- Thème (ouverture en cercle depuis le bouton si le navigateur sait le faire) ---------- */
@@ -218,30 +185,11 @@ function activerMenu() {
   sections.forEach(s => obs.observe(s));
 }
 
-/* ---------- Apparition au défilement ---------- */
-function activerApparitions() {
-  const elements = document.querySelectorAll('.reveal:not(.vu)');
-  if (reduit || !('IntersectionObserver' in window)) {
-    elements.forEach(el => el.classList.add('vu'));
-    return;
-  }
-  const obs = new IntersectionObserver(entrees => {
-    let k = 0;
-    entrees.filter(en => en.isIntersecting).forEach(en => {
-      if (!en.target.classList.contains('vu')) {
-        en.target.style.setProperty('--d', Math.min(k++, 5));
-        en.target.classList.add('vu');
-      }
-      obs.unobserve(en.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  elements.forEach(el => obs.observe(el));
-}
-
 /* ---------- Transition entre deux pages ----------
    Seule l'image du projet qu'on ouvre porte un nom de transition : elle passe de sa carte (ou de la vignette
    « Projet suivant ») à sa page, et revient à sa carte quand on retourne à l'accueil. Les autres images
-   suivent le fondu de la page au lieu de partir vers leur place sur la nouvelle page. */
+   suivent le fondu de la page au lieu de partir vers leur place sur la nouvelle page.
+   Un projet sans capture n'a pas d'image sur sa page : il passe par le simple fondu. */
 const VISUEL_VT = 'visuel-projet';
 let visuelsNommes = [];
 function oublierVisuels() {
@@ -266,7 +214,8 @@ function slugDeAdresse(url) {
 }
 // L'image d'un projet sur cette page : sa carte (accueil), son grand visuel ou sa vignette « précédent / suivant »
 function visuelDuProjet(slug) {
-  if (!slug) return null;
+  const p = slug && PROJETS.find(x => x.slug === slug);
+  if (!p || !imagesDe(p).length) return null;
   if (PAGE === 'projet' && document.body.dataset.slug === slug) return document.querySelector('.visuel-principal');
   return document.querySelector(`.carte[data-slug="${slug}"]:not([hidden]) .carte-visuel, .voisin[data-slug="${slug}"] .voisin-visuel`);
 }
@@ -285,31 +234,17 @@ addEventListener('pageswap', e => {
 addEventListener('pagereveal', e => {
   oublierVisuels();
   if (!e.viewTransition) return;
-  // Ce qui est déjà à l'écran s'affiche sans rejouer son apparition
-  document.querySelectorAll('.reveal:not(.vu)').forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) el.classList.add('vu', 'direct');
-  });
   const activation = window.navigation && navigation.activation;
   const depuis = activation && activation.from ? slugDeAdresse(activation.from.url) : null;
   nommerVisuel(PAGE === 'projet' ? visuelDuProjet(document.body.dataset.slug) : visuelDuProjet(depuis));
   e.viewTransition.ready.then(oublierVisuels, oublierVisuels);
 });
 
-/* ---------- Défilement : progression, en-tête, frise, retour en haut ---------- */
+/* ---------- Défilement : filet sous l'en-tête, bouton de retour en haut ---------- */
 function auDefilement() {
-  const h = document.documentElement.scrollHeight - innerHeight;
   const y = scrollY;
-  $('progression').style.transform = `scaleX(${h > 0 ? Math.min(1, y / h) : 0})`;
   $('entete').classList.toggle('defile', y > 8);
   $('haut').classList.toggle('visible', y > innerHeight * 0.8);
-  // La ligne de la frise se remplit au fil du défilement
-  const frise = $('frise');
-  if (frise) {
-    const f = frise.getBoundingClientRect();
-    const avance = Math.min(1, Math.max(0, (innerHeight * 0.65 - f.top) / f.height));
-    frise.style.setProperty('--avance', avance.toFixed(3));
-  }
 }
 let attente = false;
 addEventListener('scroll', () => {
@@ -334,8 +269,6 @@ function compteurTodo() {
     index = (index + 1) % liste.length;
     const el = liste[index];
     if (el.closest('.carte[hidden]')) reinitialiser();
-    const r = el.closest('.reveal');
-    if (r) r.classList.add('vu');
     el.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' });
     el.classList.remove('flash');
     void el.offsetWidth;
@@ -372,7 +305,7 @@ function majCurseur(anime = true) {
   if (!actif || !c) return;
   c.classList.toggle('anime', anime && !reduit);
   c.style.width = actif.offsetWidth + 'px';
-  c.style.transform = `translateX(${actif.offsetLeft - 4}px)`;
+  c.style.transform = `translateX(${actif.offsetLeft}px)`;
 }
 
 function carteProjet(p, i) {
@@ -382,7 +315,7 @@ function carteProjet(p, i) {
   if (rempli(p.demo)) liens.push(`<a class="lien-action" href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(libelleDemo(p))}${ICONES.sortie}</a>`);
   if (detailsManquants(p)) liens.push(todo('détails à compléter'));
   return `
-    <article class="carte reveal" data-i="${i}" data-slug="${esc(p.slug)}" style="--vt:carte-${esc(p.slug)}">
+    <article class="carte" data-i="${i}" data-slug="${esc(p.slug)}" style="--vt:carte-${esc(p.slug)}">
       <div class="carte-visuel">${imgs.length
         ? `<img src="${esc(chemin(imgs[0].src))}" alt="" loading="lazy" decoding="async">`
         : couverture(p)}</div>
@@ -393,7 +326,7 @@ function carteProjet(p, i) {
         </div>
         <h3><a class="carte-lien" href="${urlProjet(p)}">${champ(p.titre, 'Nom du projet')}</a></h3>
         <p>${champ(p.resume, 'Résumé en une phrase')}</p>
-        ${imgs.length ? blocChiffres(p) : ''}
+        ${blocChiffres(p)}
         ${tagsTech(p.stack, 'Technos')}
         ${liens.length ? `<div class="carte-pied">${liens.join('')}</div>` : ''}
       </div>
@@ -429,7 +362,8 @@ function appliquerFiltre(anime = true) {
       c.hidden = !ok;
       if (ok) {
         visibles.push(i);
-        if (etaitCache) c.classList.add('vu', enTransition ? 'direct' : 'entre');
+        // Sans transition de vue, la carte qui revient apparaît en fondu
+        if (etaitCache) c.classList.toggle('entre', !enTransition);
       }
     });
 
@@ -480,8 +414,7 @@ function construireBut() {
          <button type="button" class="lien-action petit" data-comp-filtre="${c.id}">Voir ces projets</button>`
       : '<p class="aucun">Pas encore de projet associé.</p>';
     return `
-      <div class="but-ligne reveal">
-        <span class="tuile${liste.length ? '' : ' vide'}" aria-hidden="true">${esc(c.nom.charAt(0))}</span>
+      <div class="but-ligne${liste.length ? '' : ' sans-projet'}">
         <div><h4>${esc(c.nom)}</h4><p class="long">${esc(c.long)}</p></div>
         <div class="but-projets">${droite}</div>
       </div>`;
@@ -524,15 +457,6 @@ function initAccueil() {
     champRecherche.focus({ preventScroll: true });
   });
 
-  // Lueur qui suit la souris sur les cartes
-  $('cartes').addEventListener('pointermove', e => {
-    const c = e.target.closest('.carte');
-    if (!c) return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    c.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
-
   document.addEventListener('click', e => {
     const el = e.target.closest('button, a');
     if (!el) return;
@@ -567,12 +491,10 @@ function initAccueil() {
 /* =====================================================================
    PAGE D'UN PROJET
    ===================================================================== */
+// Sans capture, la page n'a pas de grande image : le texte suit directement l'en-tête
 function visuelProjet(p) {
   const imgs = imagesDe(p);
-  if (!imgs.length) {
-    const date = chiffresDe(p).length && rempli(p.chiffresDate) ? `<p class="galerie-bas releve">Chiffres relevés le ${esc(p.chiffresDate)}</p>` : '';
-    return `<div class="projet-visuel"><div class="visuel-principal">${couverture(p)}</div>${date}</div>`;
-  }
+  if (!imgs.length) return '';
   const im = imgs[0];
   const legende = legendeImage(im);
   return `
@@ -603,7 +525,8 @@ function ficheProjet(p) {
   chiffresDe(p).forEach(c => lignes.push([esc(majuscule(c.label)), `<span class="chiffre">${rempli(c.valeur) ? esc(c.valeur) : todo('nombre')}</span>`]));
   if (p.code !== false) lignes.push(['Code', rempli(p.code) ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Voir sur GitHub</a>` : todo('Lien GitHub')]);
   if (rempli(p.demo)) lignes.push([rempli(p.demoLabel) ? 'Jeu' : 'Démo', `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(rempli(p.demoLabel) ? p.demoLabel : 'Ouvrir la démo')}</a>`]);
-  return `<h2 class="cache">Fiche du projet</h2><dl>${lignes.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('')}</dl>`;
+  const releve = chiffresDe(p).length && rempli(p.chiffresDate) ? `<p class="releve">Chiffres relevés le ${esc(p.chiffresDate)}</p>` : '';
+  return `<h2 class="cache">Fiche du projet</h2><dl>${lignes.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('')}</dl>${releve}`;
 }
 
 function voisin(p, sens) {
@@ -635,11 +558,11 @@ function pageProjet(p, i) {
       ${visuelProjet(p)}
       <div class="projet-corps">
         <div class="projet-texte">
-          <section class="reveal"><h2>Le projet</h2><p>${champ(p.description, 'Ce que fait le projet, pour qui, dans quel contexte')}</p></section>
-          <section class="reveal"><h2>Ce que j'ai fait</h2><p>${champ(p.role, "Ta part du travail, surtout si c'était en équipe")}</p></section>
-          <section class="reveal"><h2>Ce que j'en retiens</h2><p>${champ(p.appris, 'Ce que tu as appris, ce qui a été difficile')}</p></section>
+          <section><h2>Le projet</h2><p>${champ(p.description, 'Ce que fait le projet, pour qui, dans quel contexte')}</p></section>
+          <section><h2>Ce que j'ai fait</h2><p>${champ(p.role, "Ta part du travail, surtout si c'était en équipe")}</p></section>
+          <section><h2>Ce que j'en retiens</h2><p>${champ(p.appris, 'Ce que tu as appris, ce qui a été difficile')}</p></section>
         </div>
-        <aside class="projet-fiche reveal" aria-label="Fiche du projet">${ficheProjet(p)}</aside>
+        <aside class="projet-fiche" aria-label="Fiche du projet">${ficheProjet(p)}</aside>
       </div>
       ${voisins.length ? `<nav class="voisins" aria-label="Autres projets">${voisins.join('')}</nav>
       <p class="astuce-clavier"><kbd>←</kbd> <kbd>→</kbd> pour passer d'un projet à l'autre</p>` : ''}
@@ -703,6 +626,5 @@ if (PAGE === 'accueil') initAccueil();
 else if (PAGE === 'projet') initProjet();
 else if (PAGE === 'introuvable') initIntrouvable();
 activerMenu();
-activerApparitions();
 compteurTodo();
 auDefilement();

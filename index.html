@@ -45,12 +45,11 @@
 <body data-page="accueil">
 
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="progression" id="progression" aria-hidden="true"></div>
 
 <!-- en-tête -->
 <header class="entete" id="entete">
   <div class="wrap">
-    <a class="logo" href="#"><span class="tuile" aria-hidden="true">A</span>Adam Adnane</a>
+    <a class="logo" href="#">Adam Adnane</a>
     <div class="entete-droite">
       <nav class="menu" aria-label="Sections" id="menu">
         <a href="#projets">Projets</a>
@@ -79,16 +78,10 @@
 <section class="intro" aria-labelledby="nom">
   <div class="wrap">
     <div>
-      <p class="dispo monte" style="--d:0"><span class="point" aria-hidden="true"></span>Je recherche un stage d'avril à juin 2027</p>
-      <!-- Le nom en grand : au chargement, ses lettres montent une à une -->
-      <h1 id="nom" class="nom">
-        <span class="cache">Adam Adnane</span>
-        <span class="nom-ligne" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">d</span><span style="--i:2">a</span><span style="--i:3">m</span></span>
-        <span class="nom-ligne" aria-hidden="true"><span style="--i:4">A</span><span style="--i:5">d</span><span style="--i:6">n</span><span style="--i:7">a</span><span style="--i:8">n</span><span style="--i:9">e</span></span>
-      </h1>
-      <p class="role monte" style="--d:2">Étudiant en BUT Informatique, 2e année</p>
-      <p class="desc monte" style="--d:3">J'aime comprendre pourquoi quelque chose ne marche pas et chercher jusqu'à trouver la solution. À l'IUT du Limousin, j'apprends en construisant des projets concrets : applications, bases de données, sites web. Sur mon temps libre, je crée aussi des jeux Roblox avec un ami : ils cumulent plus de 2 millions de visites.</p>
-      <div class="actions monte" style="--d:4">
+      <h1 id="nom" class="nom monte" style="--d:0">Adam Adnane</h1>
+      <p class="role monte" style="--d:1">Étudiant en 2e année de BUT Informatique à Limoges, je cherche un stage de 10 semaines d'avril à juin 2027.</p>
+      <p class="desc monte" style="--d:2">J'aime comprendre pourquoi quelque chose ne marche pas et chercher jusqu'à trouver la solution. À l'IUT du Limousin, j'apprends en construisant des projets concrets : applications, bases de données, sites web. Sur mon temps libre, je crée aussi des jeux Roblox avec un ami : ils cumulent plus de 2 millions de visites.</p>
+      <div class="actions monte" style="--d:3">
         <a class="btn btn-plein" href="#projets">Voir mes projets</a>
         <a class="btn btn-contour" href="/cv.pdf" download>
           <svg class="bas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
@@ -98,17 +91,14 @@
       </div>
     </div>
 
-    <aside class="fiche monte" style="--d:5" aria-labelledby="titre-fiche">
-      <div class="fiche-tete">
-        <!-- Facultatif : ajoute photo.jpg à côté du fichier. Sans photo, l'image se masque. -->
-        <img src="/photo.jpg" alt="" onerror="this.remove()">
-        <h2 id="titre-fiche">En bref</h2>
-      </div>
+    <aside class="fiche monte" style="--d:4" aria-labelledby="titre-fiche">
+      <!-- Facultatif : ajoute photo.jpg à côté du fichier. Sans photo, l'image se masque. -->
+      <img class="photo" src="/photo.jpg" alt="" onerror="this.remove()">
+      <h2 id="titre-fiche" class="cache">En bref</h2>
+      <!-- La formation et les dates du stage sont déjà dans la phrase sous le nom -->
       <dl>
-        <dt>Formation</dt><dd>BUT Informatique, 2e année</dd>
         <dt>Parcours</dt><dd>Réalisation d'applications : conception, développement, validation</dd>
         <dt>École</dt><dd>IUT du Limousin, Limoges</dd>
-        <dt>Stage</dt><dd>10 semaines, d'avril à juin 2027</dd>
         <dt>Mobilité</dt><dd>Limoges, Bordeaux et alentours</dd>
         <dt>Langues</dt><dd>Français, anglais (B1), espagnol (notions)</dd>
         <dt>Permis</dt><dd>Permis B</dd>
@@ -119,11 +109,11 @@
 
 <section class="section" id="projets" aria-labelledby="titre-projets">
   <div class="wrap">
-    <div class="section-tete reveal">
+    <div class="section-tete">
       <h2 id="titre-projets">Projets</h2>
       <p>Projets réalisés à l'IUT (SAÉ, TP) et sur mon temps libre. Clique sur un projet pour voir ce que j'y ai fait, ou sur une techno pour filtrer.</p>
     </div>
-    <div class="barre reveal">
+    <div class="barre">
       <div class="filtres" id="filtres" role="group" aria-label="Filtrer par année">
         <span class="curseur" id="curseur" aria-hidden="true"></span>
       </div>
@@ -143,12 +133,12 @@
 
 <section class="section" id="competences" aria-labelledby="titre-competences">
   <div class="wrap">
-    <div class="section-tete reveal">
+    <div class="section-tete">
       <h2 id="titre-competences">Compétences</h2>
       <p>Les langages et outils que j'utilise, puis les compétences du BUT avec les projets où je les ai travaillées.</p>
     </div>
     <div class="comp-blocs">
-      <div class="reveal">
+      <div>
         <h3 class="sous-titre">Langages et outils</h3>
         <p class="aide">Clique sur une techno pour voir les projets où je l'ai utilisée.</p>
         <!-- Pour ajouter une techno cliquable : <li><button type="button" class="tag" data-tech="PHP">PHP</button></li>
@@ -192,7 +182,7 @@
         </dl>
       </div>
       <div>
-        <h3 class="sous-titre reveal">Compétences du BUT Informatique</h3>
+        <h3 class="sous-titre">Compétences du BUT Informatique</h3>
         <div class="but" id="but"></div>
       </div>
     </div>
@@ -201,11 +191,11 @@
 
 <section class="section" id="parcours" aria-labelledby="titre-parcours">
   <div class="wrap">
-    <div class="section-tete reveal">
+    <div class="section-tete">
       <h2 id="titre-parcours">Parcours</h2>
     </div>
     <div class="parcours">
-      <div class="apropos reveal">
+      <div class="apropos">
         <p>Après un bac scientifique, j'ai commencé une licence de maths à Bordeaux. La fac ne correspondait pas à ma façon d'apprendre, alors je me suis réorienté en BUT Informatique. Ici on apprend en faisant des projets, et ça me réussit beaucoup mieux.</p>
         <p>Ce que j'aime, c'est chercher : comprendre pourquoi quelque chose ne marche pas, tester des pistes, ajuster jusqu'à trouver.</p>
         <p><span class="todo">Ce que tu vises après le BUT : 3e année en alternance, poursuite d'études, domaine qui t'attire</span></p>
@@ -213,37 +203,32 @@
       </div>
 
       <ol class="frise" id="frise">
-        <li class="a-venir reveal">
-          <span class="tuile" aria-hidden="true"></span>
+        <li class="a-venir">
           <span class="date">Avril – juin 2027</span>
           <h3>Stage de 2e année</h3>
           <p class="lieu">Recherche en cours</p>
           <!-- Quand tu l'as trouvé : remplace « Recherche en cours » par l'entreprise et la ville,
                ajoute une ligne <p> avec tes missions, et enlève a-venir de la classe. -->
         </li>
-        <li class="reveal">
-          <span class="tuile" aria-hidden="true"></span>
+        <li>
           <span class="date">2026</span>
           <h3>Agent polyvalent à la mairie</h3>
           <p class="lieu">Mairie de Langon</p>
           <p>Manutention, transport et installation de mobilier et de matériel pour les services municipaux, en équipe et dans le respect des consignes de sécurité.</p>
         </li>
-        <li class="reveal">
-          <span class="tuile" aria-hidden="true"></span>
+        <li>
           <span class="date">2025 – aujourd'hui</span>
           <h3>BUT Informatique</h3>
           <p class="lieu">IUT du Limousin, Limoges</p>
           <p>Parcours Réalisation d'applications : conception, développement, validation.</p>
         </li>
-        <li class="reveal">
-          <span class="tuile" aria-hidden="true"></span>
+        <li>
           <span class="date">2024 – 2025</span>
           <h3>Licence de mathématiques, 1re année</h3>
           <p class="lieu">Université de Bordeaux</p>
           <p>Une année qui m'a fait comprendre que j'apprends mieux par la pratique.</p>
         </li>
-        <li class="reveal">
-          <span class="tuile" aria-hidden="true"></span>
+        <li>
           <span class="date">2024</span>
           <h3>Baccalauréat général</h3>
           <p class="lieu">Spécialités physique-chimie et mathématiques</p>
@@ -256,30 +241,28 @@
 
 <section class="section" id="contact" aria-labelledby="titre-contact">
   <div class="wrap">
-    <div class="contact-panneau reveal">
-      <div class="section-tete">
-        <h2 id="titre-contact">Contact</h2>
-        <p>Pour un stage, une question sur un projet ou autre chose, écris-moi.</p>
+    <div class="section-tete">
+      <h2 id="titre-contact">Contact</h2>
+      <p>Pour un stage, une question sur un projet ou autre chose, écris-moi.</p>
+    </div>
+    <div class="contacts">
+      <div class="contact">
+        <span class="lbl">Email</span>
+        <div class="ligne-mail">
+          <a class="mail" href="mailto:adam.adnane@etu.unilim.fr" id="mail">adam.adnane@<wbr>etu.unilim.fr</a>
+          <button class="copier" id="copier" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+            Copier
+          </button>
+        </div>
       </div>
-      <div class="contacts">
-        <div class="contact">
-          <span class="lbl">Email</span>
-          <div class="ligne-mail">
-            <a class="mail" href="mailto:adam.adnane@etu.unilim.fr" id="mail">adam.adnane@<wbr>etu.unilim.fr</a>
-            <button class="copier" id="copier" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-              Copier
-            </button>
-          </div>
-        </div>
-        <div class="contact">
-          <span class="lbl">GitHub</span>
-          <a href="https://github.com/AdamBogoss" target="_blank" rel="noopener">AdamBogoss</a>
-        </div>
-        <div class="contact">
-          <span class="lbl">CV</span>
-          <a href="/cv.pdf" download>Télécharger en PDF</a>
-        </div>
+      <div class="contact">
+        <span class="lbl">GitHub</span>
+        <a href="https://github.com/AdamBogoss" target="_blank" rel="noopener">AdamBogoss</a>
+      </div>
+      <div class="contact">
+        <span class="lbl">CV</span>
+        <a href="/cv.pdf" download>Télécharger en PDF</a>
       </div>
     </div>
   </div>
